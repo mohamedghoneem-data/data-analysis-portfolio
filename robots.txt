@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamedghoneem-data.github.io/data-analysis-portfolio/sitemap.xml
