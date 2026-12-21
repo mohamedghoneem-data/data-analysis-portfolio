@@ -166,3 +166,26 @@ footer {
   .shots { grid-template-columns: 1fr 1fr; }
   .shots img:first-child { grid-column: 1 / -1; }
 }
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.hero-text { flex: 1 1 320px; }
+
+.portrait {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 12px rgba(27, 31, 36, 0.14);
+  flex: 0 0 auto;
+}
+
+@media (max-width: 520px) {
+  .portrait { width: 112px; height: 112px; }
+}
