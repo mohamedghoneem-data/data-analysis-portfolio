@@ -4,7 +4,7 @@ SQL · Power BI · DAX · Power Query · Advanced Excel · Python (pandas, sciki
 
 Mansoura, Egypt · [LinkedIn](https://www.linkedin.com/in/mohamedghoneem) · [Kaggle](https://www.kaggle.com/mghoneem)
 
-**Portfolio page: https://USERNAME.github.io/data-analysis-portfolio/**
+**Portfolio page: https://mohamedghoneem-data.github.io/data-analysis-portfolio/**
 
 ---
 
