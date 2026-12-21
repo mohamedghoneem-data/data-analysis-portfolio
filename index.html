@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Ghoneem | Data Analyst</title>
+<meta name="description" content="Mohamed Ghoneem - Data Analyst in Mansoura, Egypt. SQL, Power BI, DAX, Power Query, Advanced Excel and Python. Portfolio projects in customer churn, SQL analysis and dashboard building.">
+<meta name="author" content="Mohamed Ghoneem">
+<link rel="canonical" href="https://USERNAME.github.io/data-analysis-portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mohamed Ghoneem | Data Analyst">
+<meta property="og:description" content="Data Analyst in Mansoura, Egypt. SQL, Power BI, DAX, Power Query, Advanced Excel and Python.">
+<meta property="og:url" content="https://USERNAME.github.io/data-analysis-portfolio/">
+<meta property="og:image" content="https://USERNAME.github.io/data-analysis-portfolio/img/churn-overview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mohamed Ghoneem",
+  "alternateName": "محمد غنيم",
+  "jobTitle": "Data Analyst",
+  "url": "https://USERNAME.github.io/data-analysis-portfolio/",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mansoura",
+    "addressRegion": "Dakahlia",
+    "addressCountry": "EG"
+  },
+  "knowsAbout": ["SQL", "Power BI", "DAX", "Power Query", "Microsoft Excel", "Python", "pandas", "data analysis", "data visualization", "ETL", "data modeling"],
+  "sameAs": [
+    "https://www.linkedin.com/in/mohamedghoneem",
+    "https://www.kaggle.com/mghoneem",
+    "https://github.com/USERNAME"
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Mohamed Ghoneem</h1>
+    <p class="role">Data Analyst &middot; SQL &middot; Power BI &middot; Python</p>
+    <p class="where">Mansoura, Egypt</p>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/mohamedghoneem">LinkedIn</a>
+      <a href="https://www.kaggle.com/mghoneem">Kaggle</a>
+      <a href="https://github.com/USERNAME">GitHub</a>
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I work with data end to end: cleaning it, modelling it in SQL, analysing it in Python, and turning it into dashboards people actually use. I build my projects the way a small analytics team would - a star schema in SQL, a documented cleaning step, a model with honest metrics, and a Power BI report on top - so every number on a dashboard can be traced back to a query.</p>
+    <p>Currently looking for a data analyst role in a company, on site in Egypt or remote.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="chips">
+      <li>SQL</li>
+      <li>Power BI</li>
+      <li>DAX</li>
+      <li>Power Query</li>
+      <li>Advanced Excel</li>
+      <li>Python</li>
+      <li>pandas</li>
+      <li>NumPy</li>
+      <li>scikit-learn</li>
+      <li>matplotlib</li>
+      <li>ETL</li>
+      <li>Data modelling</li>
+      <li>Data cleaning</li>
+      <li>Dashboard design</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <h3>Customer Churn &mdash; SQL star schema, Python model, Power BI build</h3>
+      <p class="meta">SQL &middot; Python (pandas, scikit-learn) &middot; Power BI &middot; public dataset: IBM Telco Customer Churn, 7,043 customers</p>
+      <p>A full churn analysis on a public telecom dataset. The raw file is cleaned with written rules (11 blank <code>TotalCharges</code> belong to customers with zero tenure, so they are set to 0 and flagged), loaded into a star schema, and analysed in Python: logistic regression and random forest against a dummy baseline, the decision threshold picked on training folds only, churn drivers read as odds ratios, and out-of-fold risk scores for every customer.</p>
+      <ul class="facts">
+        <li><strong>26.54%</strong> churn rate (1,869 of 7,043 customers)</li>
+        <li><strong>42.71%</strong> churn on month-to-month contracts vs <strong>2.83%</strong> on two-year contracts</li>
+        <li>Logistic regression: <strong>0.84</strong> ROC AUC on the held-out test set</li>
+        <li>Top driver: a two-year contract cuts churn risk to about a quarter; fibre-optic internet raises it</li>
+      </ul>
+      <div class="shots">
+        <img src="img/churn-overview.png" alt="Churn overview: customers who churned and tenure distribution" loading="lazy">
+        <img src="img/churn-segments.png" alt="Churn rate by contract, payment method, internet service and add-on count" loading="lazy">
+        <img src="img/churn-drivers.png" alt="Top 12 churn drivers as logistic regression coefficients" loading="lazy">
+      </div>
+      <p class="more">
+        <a href="https://www.kaggle.com/mghoneem">Notebook on Kaggle</a>
+        <a href="https://github.com/USERNAME/data-analysis-portfolio/tree/main/projects/customer-churn">SQL, Python and Power BI files on GitHub</a>
+      </p>
+    </article>
+
+    <article class="project">
+      <h3>Pizza Sales &mdash; Power BI dashboard</h3>
+      <p class="meta">SQL &middot; Power BI &middot; DAX</p>
+      <p>A year of pizza restaurant sales analysed in SQL and built into an interactive Power BI dashboard.</p>
+      <ul class="facts">
+        <li>Revenue <strong>$817.86K</strong> from <strong>21,350</strong> orders and <strong>49,574</strong> pizzas</li>
+        <li>Average order value <strong>$38.31</strong>, 2.32 pizzas per order</li>
+        <li>Friday the strongest day, July the strongest month, Classic the top category, Large the top size, Thai Chicken the top pizza by revenue</li>
+      </ul>
+      <p class="more"><a href="https://www.linkedin.com/in/mohamedghoneem">See it on LinkedIn</a></p>
+    </article>
+
+    <article class="project">
+      <h3>E-commerce SQL analysis</h3>
+      <p class="meta">SQL</p>
+      <p>Business questions answered in SQL on an e-commerce dataset: revenue and order trends, product performance, and customer behaviour, written as readable queries with the result of each one recorded.</p>
+    </article>
+
+    <article class="project">
+      <h3>HR attrition dashboard</h3>
+      <p class="meta">Microsoft Excel</p>
+      <p>An HR attrition analysis in Excel: attrition rate by department, role, tenure and overtime, with pivot-based views built for someone who is not going to read a spreadsheet.</p>
+    </article>
+
+    <article class="project">
+      <h3>Customer behaviour &mdash; Python EDA</h3>
+      <p class="meta">Python (pandas, matplotlib, seaborn)</p>
+      <p>Exploratory analysis of customer behaviour data: cleaning, missing values, distributions and segment comparisons, with the charts that answer each question.</p>
+    </article>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <ul class="certs">
+      <li><strong>HackerRank SQL (Advanced)</strong> &mdash; verified</li>
+      <li><strong>HackerRank SQL (Intermediate)</strong> &mdash; verified</li>
+      <li><strong>OpenAI Academy AI Foundations</strong></li>
+      <li><strong>Claude Academy AI Fluency: Framework and Foundations</strong></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>The fastest way to reach me is <a href="https://www.linkedin.com/in/mohamedghoneem">LinkedIn</a>.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>&copy; 2026 Mohamed Ghoneem</p>
+</footer>
+</body>
+</html>

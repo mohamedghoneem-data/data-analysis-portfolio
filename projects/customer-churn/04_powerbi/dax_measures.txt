@@ -1,0 +1,100 @@
+// ===========================================================================
+// DAX measures - Customer Churn dashboard
+// Power BI Desktop -> Modeling -> New measure -> paste ONE block at a time.
+// Everything here is written for the star schema in POWERBI_STEPS.md.
+// ===========================================================================
+
+// --- Base counts -----------------------------------------------------------
+
+Total Customers =
+COUNTROWS ( fact_customer )
+
+Churned Customers =
+CALCULATE ( [Total Customers], fact_customer[churned] = 1 )
+
+Retained Customers =
+[Total Customers] - [Churned Customers]
+
+Churn Rate =
+DIVIDE ( [Churned Customers], [Total Customers] )
+
+// Format as Percentage, 2 decimals. Shown as 26.54% with no filters.
+
+// --- Money -----------------------------------------------------------------
+
+Monthly Revenue =
+SUM ( fact_customer[monthly_charges] )
+
+Revenue Lost (Monthly) =
+CALCULATE ( [Monthly Revenue], fact_customer[churned] = 1 )
+
+Revenue Lost % =
+DIVIDE ( [Revenue Lost (Monthly)], [Monthly Revenue] )
+
+Annualised Revenue at Risk =
+[Revenue Lost (Monthly)] * 12
+
+Avg Monthly Charge =
+AVERAGE ( fact_customer[monthly_charges] )
+
+Avg Tenure (Months) =
+AVERAGE ( fact_customer[tenure_months] )
+
+Avg Revenue per Customer =
+DIVIDE ( [Monthly Revenue], [Total Customers] )
+
+// --- Comparison against the whole company (works inside any slicer) ---------
+
+Company Churn Rate =
+CALCULATE ( [Churn Rate], ALLSELECTED () )
+
+Churn Gap vs Company =
+[Churn Rate] - [Company Churn Rate]
+
+// Positive = this slice churns more than the company average.
+// Put this in a table visual next to [Churn Rate]: it is what a retention
+// manager actually reads, because it removes the "everyone is 26%" noise.
+
+// --- Model risk measures (page 3) ------------------------------------------
+// These need the what-if parameter "Risk Threshold" created in Modeling ->
+// New parameter, and the bidirectional churn_scores -> dim_customer
+// relationship described in POWERBI_STEPS.md.
+
+Risk Threshold Value =
+SELECTEDVALUE ( 'Risk Threshold'[Risk Threshold], 0.5 )
+
+Customers at Risk (Model) =
+CALCULATE (
+    [Total Customers],
+    churn_scores[churn_probability] >= [Risk Threshold Value]
+)
+
+Revenue at Risk (Model) =
+CALCULATE (
+    [Monthly Revenue],
+    churn_scores[churn_probability] >= [Risk Threshold Value]
+)
+
+Churn Rate in Flagged Group =
+CALCULATE (
+    [Churn Rate],
+    churn_scores[churn_probability] >= [Risk Threshold Value]
+)
+
+// This last one is the honest check: of the customers the model flags, how many
+// actually left? At threshold 0.5 it lands near 51% precision. Say that out
+// loud in the interview instead of hiding it.
+
+// --- Optional: segment labels for a cleaner matrix -------------------------
+
+Churn Band =
+VAR r = [Churn Rate]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( r ), "n/a",
+        r >= 0.5, "Critical (50%+)",
+        r >= 0.3, "High (30-50%)",
+        r >= 0.15, "Medium (15-30%)",
+        "Low (under 15%)"
+    )
