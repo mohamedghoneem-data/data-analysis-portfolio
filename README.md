@@ -14,7 +14,7 @@ I build analytics the way a small team would: clean the data with written rules,
 
 | Project | What it is | Tools |
 | --- | --- | --- |
-| [Customer Churn](projects/customer-churn/) | End-to-end churn analysis on the public IBM Telco dataset: cleaning, SQL star schema, logistic regression + random forest with honest hold-out metrics, churn drivers, out-of-fold risk scores, Power BI build guide | SQL, Python, Power BI |
+| [Customer Churn](projects/customer-churn/) | End-to-end analysis I worked through on the public IBM Telco dataset: cleaning with written rules, a working SQL star schema and queries, a working Python model with its real outputs, and a Power BI build guide (DAX measures and a layout mockup) rather than a finished report - no .pbix, no published dashboard | SQL, Python, Power BI build guide |
 | [Pizza Sales](projects/pizza-sales/) | Power BI dashboard on about 21,350 orders and about $817K of sales, by trend, category and pizza size | Power BI |
 | E-commerce SQL analysis | Business questions answered in SQL on an e-commerce dataset | SQL |
 | HR attrition dashboard | Attrition by department, role, tenure and overtime, built for non-technical readers | Excel |

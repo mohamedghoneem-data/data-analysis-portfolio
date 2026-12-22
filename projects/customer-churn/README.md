@@ -1,6 +1,8 @@
-# Customer Churn — SQL star schema, Python model, Power BI build
+# Customer Churn: end-to-end analysis on the IBM Telco public dataset
 
-A personal portfolio project on a public dataset: **IBM Telco Customer Churn** (7,043 customers, 21 columns, fictional telecom company; `Churn = Yes` means the customer left in the last month).
+A personal portfolio project I worked through on a public dataset: **IBM Telco Customer Churn** (7,043 customers, 21 columns, fictional telecom company; `Churn = Yes` means the customer left in the last month).
+
+**What is here and what is not:** the SQL star schema and queries run in this repo, and the Python model runs and produces the outputs in `03_python/outputs/`. The Power BI layer is a **build guide**: the DAX measures, a three-page structure and a layout mockup, not a finished report. There is no `.pbix` file and no published dashboard.
 
 The raw file is unmodified in `01_data/Telco-Customer-Churn-RAW.csv`. Everything else is produced from it.
 
@@ -9,7 +11,7 @@ The raw file is unmodified in `01_data/Telco-Customer-Churn-RAW.csv`. Everything
 1. **Cleaning** (`01_data/01_clean_data.py`) — snake_case names, `SeniorCitizen` 0/1 to Yes/No, and the 11 blank `TotalCharges` set to 0 because all 11 belong to customers with zero months of tenure (the flag `total_charges_imputed` keeps that visible). Nothing is deleted or guessed.
 2. **SQL star schema** (`02_sql/`) — `fact_customer` with customer, contract, payment, internet/add-on, phone and tenure-band dimensions. The build is pure SQL (`02_build_star.sql`), and `03_analysis_queries.sql` answers the business questions; results are recorded in `SQL_RESULTS.md`.
 3. **Python model** (`03_python/churn_analysis.py`) — logistic regression and random forest against a dummy baseline, 5-fold cross-validation on the training set, the decision threshold chosen on training folds only, churn drivers as odds ratios, and out-of-fold risk scores for every customer.
-4. **Power BI** (`04_powerbi/`) — DAX measures and a three-page build guide, plus a layout mockup.
+4. **Power BI build guide** (`04_powerbi/`): DAX measures, the three-page structure and a layout mockup, for building the report yourself; the report itself is not included.
 5. **Interview sheet** (`05_interview/`) — a one-page summary of the decisions and the numbers.
 
 ## Results (from the files in this folder)

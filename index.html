@@ -86,9 +86,9 @@
     <h2>Projects</h2>
 
     <article class="project">
-      <h3>Customer Churn &mdash; SQL star schema, Python model, Power BI build</h3>
-      <p class="meta">SQL &middot; Python (pandas, scikit-learn) &middot; Power BI &middot; public dataset: IBM Telco Customer Churn, 7,043 customers</p>
-      <p>A full churn analysis on a public telecom dataset. The raw file is cleaned with written rules (11 blank <code>TotalCharges</code> belong to customers with zero tenure, so they are set to 0 and flagged), loaded into a star schema, and analysed in Python: logistic regression and random forest against a dummy baseline, the decision threshold picked on training folds only, churn drivers read as odds ratios, and out-of-fold risk scores for every customer.</p>
+      <h3>Customer Churn &mdash; end-to-end analysis on the IBM Telco public dataset</h3>
+      <p class="meta">SQL &middot; Python (pandas, scikit-learn) &middot; Power BI build guide &middot; public dataset: IBM Telco Customer Churn, 7,043 customers</p>
+      <p>A project I worked through end to end on a public telecom dataset. The raw file is cleaned with written rules (11 blank <code>TotalCharges</code> belong to customers with zero tenure, so they are set to 0 and flagged), loaded into a SQL star schema, and analysed in Python: logistic regression and random forest against a dummy baseline, the decision threshold picked on training folds only, churn drivers read as odds ratios, and out-of-fold risk scores for every customer. The SQL and Python run in the repo and produce the outputs shown here. The Power BI layer is a build guide with the DAX measures and a layout mockup, not a finished report - there is no .pbix and no published dashboard.</p>
       <ul class="facts">
         <li><strong>26.54%</strong> churn rate (1,869 of 7,043 customers)</li>
         <li><strong>42.71%</strong> churn on month-to-month contracts vs <strong>2.83%</strong> on two-year contracts</li>
@@ -102,7 +102,7 @@
       </div>
       <p class="more">
         <a href="https://www.kaggle.com/mghoneem">Notebook on Kaggle</a>
-        <a href="https://github.com/mohamedghoneem-data/data-analysis-portfolio/tree/main/projects/customer-churn">SQL, Python and Power BI files on GitHub</a>
+        <a href="https://github.com/mohamedghoneem-data/data-analysis-portfolio/tree/main/projects/customer-churn">SQL, Python and the Power BI build guide on GitHub</a>
       </p>
     </article>
 
